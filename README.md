@@ -12,7 +12,10 @@ While the source repository is public, the workflow can read it using the
 default GitHub token. Before making the source repository private, an owner
 must configure `DOCS_SOURCE_TOKEN` as a repository secret with read-only
 contents access limited to the source repository, and verify a run using that
-credential. Never commit or share the credential.
+credential by selecting `require_source_token` in the workflow. Never commit or
+share the credential. While the source is public, a successful run does not
+prove that the token has been granted access to the repository after it becomes
+private; verify its repository selection and permissions separately.
 
 The preview base path is not suitable for the existing custom domain. Moving
 the live site requires a separately reviewed cutover, a `/dev/` production

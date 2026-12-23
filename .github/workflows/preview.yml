@@ -2,6 +2,12 @@ name: Preview Documentation
 
 on:
   workflow_dispatch:
+    inputs:
+      require_source_token:
+        description: Require the configured source-repository token
+        type: boolean
+        required: true
+        default: false
 
 permissions:
   contents: read
@@ -11,6 +17,16 @@ jobs:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     steps:
+      - name: Require source credential when requested
+        if: inputs.require_source_token
+        env:
+          DOCS_SOURCE_TOKEN: ${{ secrets.DOCS_SOURCE_TOKEN }}
+        run: |
+          if [ -z "$DOCS_SOURCE_TOKEN" ]; then
+            echo "::error::Configure the source-repository read credential before verifying it."
+            exit 1
+          fi
+
       - name: Check out documentation source
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
